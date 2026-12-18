@@ -1,0 +1,8 @@
+node_modules/
+db/
+.env
+.DS_Store
+scratch/
+*.log
+ShanzzPay_Project_Report.pdf
+screenshot_*.png

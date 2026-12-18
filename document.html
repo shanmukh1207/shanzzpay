@@ -1,0 +1,239 @@
+
+        <html>
+        <head>
+        <style>
+            body { font-family: 'Arial', sans-serif; line-height: 1.6; color: #333; margin: 40px; padding: 20px; }
+            h1, h2, h3 { color: #10182b; }
+            h1 { text-align: center; margin-top: 100px; font-size: 32px; }
+            h2 { border-bottom: 2px solid #f59e0b; padding-bottom: 10px; margin-top: 40px; page-break-after: avoid; }
+            pre { background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid #e0e0e0; font-size: 14px; white-space: pre-wrap; }
+            code { font-family: monospace; }
+            img { border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); margin-bottom: 20px; display: block; margin-left: auto; margin-right: auto; max-width: 100%; }
+            ul { margin-bottom: 20px; }
+            li { margin-bottom: 8px; font-size: 16px; }
+            p { font-size: 16px; }
+        </style>
+        </head>
+        <body>
+        <h1>PROJECT REPORT ON</h1>
+<h1>"ShanzzPay: Next-Generation Global Payment Gateway"</h1>
+<p><br><br><br>
+This report Submitted in partial fulfillment of the Requirements for the Award of the Degree in
+<strong>BACHELOR OF COMPUTER APPLICATIONS</strong></p>
+<p><br><br>
+<strong>Submitted by</strong>
+<strong>Shanmukh Rao</strong></p>
+<p><strong>Under the guidance of</strong>
+<strong>Faculty of Computer Science</strong>
+<strong>(Academy for Career in Technology - ACT)</strong></p>
+<div style="page-break-after: always;"></div>
+
+<h2>DECLARATION</h2>
+<p>I hereby declare that the project entitled "ShanzzPay: Next-Generation Global Payment Gateway" done at Academy for Career in Technology (ACT), is a result of project work done by me.</p>
+<div style="text-align: right; margin-top: 50px;">
+**Shanmukh Rao**
+</div>
+
+<div style="page-break-after: always;"></div>
+
+<h2>ACKNOWLEDGMENT</h2>
+<p>Any achievement, be it scholastic or otherwise does not depend solely on the individual efforts but on the guidance, encouragement and cooperation of intellectuals, elders and friends. I would like to express my hearty gratitude to my mentors at the Academy for Career in Technology for providing permission and facilities to conduct this project.</p>
+<div style="text-align: right; margin-top: 50px;">
+**Shanmukh Rao**
+</div>
+
+<div style="page-break-after: always;"></div>
+
+<h2>TABLE OF CONTENTS</h2>
+<ol>
+<li><strong>ABSTRACT</strong></li>
+<li><strong>INTRODUCTION</strong></li>
+<li><strong>LITERATURE SURVEY &amp; SYSTEM ANALYSIS</strong></li>
+<li>Existing System &amp; Drawbacks</li>
+<li>Proposed System &amp; Advantages</li>
+<li><strong>SYSTEM REQUIREMENTS &amp; SPECIFICATIONS</strong></li>
+<li>Hardware &amp; Software Requirements</li>
+<li>Modules Description</li>
+<li><strong>SYSTEM DESIGN &amp; UML DIAGRAMS</strong></li>
+<li>Client-Server Architecture</li>
+<li>Different Roles</li>
+<li><strong>DATABASE DESIGN &amp; ER DIAGRAMS</strong></li>
+<li><strong>IMPLEMENTATION &amp; TECHNOLOGY STACK</strong></li>
+<li>MERN Stack Breakdown</li>
+<li>Sample Code Walkthrough</li>
+<li><strong>SYSTEM SCREENSHOTS</strong></li>
+<li><strong>CONCLUSION &amp; FUTURE SCOPE</strong></li>
+<li><strong>REFERENCES</strong></li>
+</ol>
+<div style="page-break-after: always;"></div>
+
+<h2>1. ABSTRACT</h2>
+<p>The <strong>ShanzzPay Payment Gateway</strong> is a modern, high-performance web-based application designed to facilitate seamless, secure, and rapid financial transactions locally and internationally. The platform bridges the gap between traditional banking infrastructure and modern user expectations by providing a simulated digital wallet environment.</p>
+<p>Users can securely register, maintain a multi-currency wallet, add funds, withdraw to bank accounts, and transfer money instantly. The system leverages the MERN stack (MongoDB, Express, React, Node.js) to deliver real-time metrics, downloadable PDF transaction statements, and highly responsive user interfaces. </p>
+<p>Unique features of ShanzzPay include:
+- <strong>Instant Simulated Escrow Mechanism</strong>: Holding funds securely for unregistered recipients.
+- <strong>Real-Time Dynamic Graphing</strong>: Utilizing Recharts to reconstruct historical balances on the fly.
+- <strong>Client-Side PDF Generation</strong>: Eliminating server load by generating formatted financial statements entirely in the browser using <code>jspdf</code>.
+- <strong>Multi-Currency Support</strong>: Enabling users to hold balances in USD, EUR, GBP, and INR without conversion delays.</p>
+<div style="page-break-after: always;"></div>
+
+<h2>2. INTRODUCTION</h2>
+<p>In an increasingly digitized world, the ability to transfer money quickly, securely, and transparently is paramount. Traditional banking networks, particularly for international wires (like SWIFT), are notoriously slow and burdened with hidden markup fees.</p>
+<p><strong>ShanzzPay</strong> was developed to demonstrate a modern alternative. It acts as a comprehensive financial operating system for individuals, providing instantaneous domestic transfers and lightning-fast international settlements via a simulated local-payout model. By maintaining local liquidity pools, ShanzzPay bypasses cross-border hurdles entirely.</p>
+<div style="page-break-after: always;"></div>
+
+<h2>3. LITERATURE SURVEY &amp; SYSTEM ANALYSIS</h2>
+<h3>Existing System</h3>
+<p>In existing traditional systems:
+- International transfers rely on the SWIFT network, taking 3-5 business days.
+- Banks often hide fees inside inflated exchange rates rather than offering mid-market rates.
+- Generating financial statements often requires formal requests or batch processing overnight.</p>
+<h3>Drawbacks of Existing System</h3>
+<ul>
+<li>High latency in cross-border settlements.</li>
+<li>Lack of transparency in currency conversion.</li>
+<li>Outdated user interfaces that do not provide real-time analytical feedback to the user.</li>
+<li>Security mechanisms that rely on weak static passwords without modern MFA alternatives.</li>
+</ul>
+<h3>Proposed System</h3>
+<p>The <strong>ShanzzPay</strong> platform proposes a real-time, web-based solution where:
+- Users can instantly fund their wallets using simulated Card, UPI, or NetBanking methods.
+- Peer-to-peer transfers are executed in milliseconds.
+- Analytics and historical balance graphs are rendered instantly without backend caching.
+- Escrow mechanisms securely hold funds sent to non-registered users until they join the platform.</p>
+<h3>Advantages of Proposed System</h3>
+<ul>
+<li><strong>Speed</strong>: Transactions are processed asynchronously and reflected in the UI immediately.</li>
+<li><strong>Transparency</strong>: Uses real-time mid-market exchange rates with zero markup.</li>
+<li><strong>Security</strong>: Employs bcrypt for password hashing and JWT (JSON Web Tokens) for secure session management.</li>
+<li><strong>UX Excellence</strong>: Features a highly polished, responsive interface with Dark Mode support and Framer Motion micro-animations.</li>
+</ul>
+<div style="page-break-after: always;"></div>
+
+<h2>4. SYSTEM REQUIREMENTS &amp; SPECIFICATIONS</h2>
+<h3>Hardware Requirements</h3>
+<ul>
+<li><strong>Processor</strong>: Intel Core i3 or equivalent (minimum)</li>
+<li><strong>RAM</strong>: 4 GB (8 GB recommended for development)</li>
+<li><strong>Storage</strong>: 256 GB SSD</li>
+<li><strong>Monitor</strong>: 15-inch LED (1080p resolution)</li>
+</ul>
+<h3>Software Requirements</h3>
+<ul>
+<li><strong>Operating System</strong>: Windows, macOS, or Linux</li>
+<li><strong>Frontend Environment</strong>: React.js (Vite build tool)</li>
+<li><strong>Backend Environment</strong>: Node.js &amp; Express.js</li>
+<li><strong>Database</strong>: MongoDB (WiredTiger Engine)</li>
+<li><strong>Web Browser</strong>: Google Chrome or Safari</li>
+</ul>
+<h3>Modules Description</h3>
+<h4>1. Authentication Module</h4>
+<p>Handles secure user onboarding. Validates emails, hashes passwords securely using bcrypt, and issues JWTs for stateless session verification.</p>
+<h4>2. Wallet &amp; Transactions Module</h4>
+<p>The core engine of ShanzzPay. It handles deposits, withdrawals, and peer-to-peer transfers. It includes extensive validation to prevent overdrafts and unauthorized access.</p>
+<h4>3. Real-Time Analytics Module</h4>
+<p>Calculates net daily changes and reconstructs end-of-day balances over the past 7 days to render dynamic SVGs and charts on the user dashboard.</p>
+<h4>4. Statement Generation Module</h4>
+<p>A purely client-side module that interfaces with the backend to fetch transaction history, filters it by date and type, and formats it into a downloadable PDF document using <code>jspdf</code>.</p>
+<div style="page-break-after: always;"></div>
+
+<h2>5. SYSTEM DESIGN &amp; UML DIAGRAMS</h2>
+<h3>Architecture Overview</h3>
+<p>ShanzzPay follows a classic <strong>Client-Server Architecture</strong> utilizing the <strong>MERN</strong> stack.
+- The <strong>Client</strong> is a React Single Page Application (SPA) that manages its own state and routing.
+- The <strong>Server</strong> is a RESTful Express.js API that receives JSON payloads, authenticates them, and processes business logic.
+- The <strong>Database</strong> is a NoSQL document store (MongoDB) providing highly flexible and scalable data persistence.</p>
+<h3>Different Roles</h3>
+<ol>
+<li><strong>User</strong>: Can register, manage wallet balances, send/receive money, and download statements.</li>
+<li><strong>Admin</strong>: Can view system-wide transaction volume, manage user accounts, and resolve escrow disputes.</li>
+</ol>
+<div style="page-break-after: always;"></div>
+
+<h2>6. DATABASE DESIGN</h2>
+<p>ShanzzPay utilizes MongoDB, storing data in highly flexible BSON documents.</p>
+<h3>Key Collections</h3>
+<p><strong>1. <code>users</code> Collection</strong>
+- <code>_id</code>: ObjectId
+- <code>name</code>: String
+- <code>email</code>: String (Unique)
+- <code>password</code>: String (Hashed)
+- <code>balance</code>: Number
+- <code>wallets</code>: Object (USD, EUR, GBP)</p>
+<p><strong>2. <code>transactions</code> Collection</strong>
+- <code>_id</code>: ObjectId
+- <code>userId</code>: ObjectId (Ref to User)
+- <code>name</code>: String (Recipient/Sender Name)
+- <code>type</code>: Enum ('Money Sent', 'Money Received', 'Deposit', 'Withdrawal')
+- <code>amount</code>: Number
+- <code>status</code>: Enum ('Success', 'Pending', 'Failed')
+- <code>date</code>: DateTime</p>
+<div style="page-break-after: always;"></div>
+
+<h2>7. IMPLEMENTATION &amp; EXAMPLE CODE</h2>
+<h3>Example: Client-Side PDF Generation</h3>
+<p>This unique feature saves server bandwidth by compiling the PDF locally in the browser:</p>
+<p>```javascript
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';</p>
+<p>const handleDownload = async () =&gt; {
+  const res = await api.get('/transactions', { params: { limit: 5000 } });
+  const filteredTx = res.data.filter(tx =&gt; new Date(tx.date) &gt;= startDate);</p>
+<p>const doc = new jsPDF();
+  doc.text('Shanzzpay - Transaction Statement', 14, 22);</p>
+<p>const tableData = filteredTx.map(tx =&gt; [
+    new Date(tx.date).toLocaleDateString(),
+    tx.name, tx.type, tx.status, <code>₹${Math.abs(tx.amount)}</code>
+  ]);</p>
+<p>autoTable(doc, {
+    startY: 50,
+    head: [['Date', 'Details', 'Category', 'Status', 'Amount']],
+    body: tableData
+  });</p>
+<p>doc.save('Statement.pdf');
+};
+```</p>
+<div style="page-break-after: always;"></div>
+
+<h2>8. SYSTEM SCREENSHOTS</h2>
+<h3>1. Home Page</h3>
+<p><em>The landing page featuring modern typography and marketing highlights.</em>
+<br>
+<img src="file:///Users/shanmukhraovambaravilli/Desktop/ShanzzPy/screenshot_home.png" style="width: 100%; max-width: 800px;"></p>
+<h3>2. Login Page</h3>
+<p><em>Secure authentication portal.</em>
+<br>
+<img src="file:///Users/shanmukhraovambaravilli/Desktop/ShanzzPy/screenshot_login.png" style="width: 100%; max-width: 800px;"></p>
+<h3>3. User Dashboard</h3>
+<p><em>Displays real-time analytics, recent transactions, and dynamic balance graphing.</em>
+<br>
+<img src="file:///Users/shanmukhraovambaravilli/Desktop/ShanzzPy/screenshot_dashboard.png" style="width: 100%; max-width: 800px;"></p>
+<h3>4. Send Money</h3>
+<p><em>Interface for executing instant domestic and international transfers.</em>
+<br>
+<img src="file:///Users/shanmukhraovambaravilli/Desktop/ShanzzPy/screenshot_send_money.png" style="width: 100%; max-width: 800px;"></p>
+<div style="page-break-after: always;"></div>
+
+<h2>9. CONCLUSION &amp; FUTURE SCOPE</h2>
+<h3>Conclusion</h3>
+<p>The ShanzzPay project successfully demonstrates a highly scalable, secure, and modern financial web application. By shifting heavy processing (like PDF generation and complex data visualization) to the client side, the system ensures minimal server latency. The implementation of robust JWT authentication and atomic database operations ensures data integrity, making it a viable prototype for a real-world fintech startup.</p>
+<h3>Future Scope</h3>
+<p>As the technology evolves, ShanzzPay can be expanded in several directions:
+1. <strong>Live Payment Gateway Integration</strong>: Connecting the simulated environment to actual Stripe or Razorpay APIs for live money movement.
+2. <strong>Mobile Application</strong>: Utilizing React Native to deploy the platform to iOS and Android devices.
+3. <strong>Machine Learning</strong>: Integrating predictive analytics to monitor spending habits and detect anomalous/fraudulent transaction patterns in real-time.</p>
+<div style="page-break-after: always;"></div>
+
+<h2>10. REFERENCES</h2>
+<ol>
+<li>React Documentation: https://reactjs.org/docs/getting-started.html</li>
+<li>Express.js Guide: https://expressjs.com/</li>
+<li>MongoDB Manual: https://docs.mongodb.com/manual/</li>
+<li>Recharts Library: https://recharts.org/en-US</li>
+<li>jsPDF Documentation: https://artskydj.github.io/jsPDF/docs/jsPDF.html</li>
+<li>Node.js Design Patterns - Mario Casciaro (Book)</li>
+<li>Fullstack React - Accomazzo, Ari (Book)</li>
+</ol>
+        </body>
+        </html>
+        
